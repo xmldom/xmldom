@@ -41,6 +41,13 @@ As indicated by the version starting with `0.`, this implementation is not featu
 
 This project was forked from it's [original source](https://github.com/jindw/xmldom) in 2019, more details about that transition can be found in the [CHANGELOG](CHANGELOG.md#maintainer-changes).
 
+## Upgrading from 0.8.x to 0.9.x
+
+Version 0.9.0 introduces backwards-incompatible changes. See the
+[0.9.0 changelog](CHANGELOG.md#090) for the `DOMParser` error handler migration
+and links to the release notes. See the
+[versioning policy](docs/BREAKING_CHANGES.md#versions) for compatibility across releases.
+
 ## Usage
 
 ### Install:

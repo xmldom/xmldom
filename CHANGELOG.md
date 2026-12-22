@@ -326,6 +326,15 @@ Thank you, [@krystofwoldrich](https://github.com/krystofwoldrich), [@marvinruder
 - [Discussion](https://github.com/xmldom/xmldom/discussions/435)
 - [Summary on dev.to](https://dev.to/karfau/release-090-of-xmldomxmldom-4106)
 
+### Breaking changes for 0.8.x users
+
+- `new DOMParser({ errorHandler })` throws a `TypeError` if `errorHandler`
+  is an object. Replace it with a single `onError(level, message)` callback
+  and dispatch to your handlers using the `warning`, `error`, and `fatalError`
+  levels. The function form of `errorHandler` is deprecated. A fatal parsing
+  error always stops parsing and throws a `ParseError`, even if the callback
+  returns normally. [#454](https://github.com/xmldom/xmldom/pull/454)
+
 ### Features
 
 - feat: expose all DOM level 2 element prototypes [`#637`](https://github.com/xmldom/xmldom/pull/637) / [`#40`](https://github.com/xmldom/xmldom/issues/40)
