@@ -36,3 +36,33 @@ describe('HTML raw-text close-tag matching', () => {
 		expect(script.textContent).not.toContain('<div>');
 	});
 });
+
+describe('HTML raw-text end-tag forms', () => {
+	const parseHTML = (src) => new DOMParser().parseFromString(src, 'text/html');
+
+	test.each(['</script >', '</script/>', '</script\t>', '</script x="1">'])(
+		'a script closed by the non-bare end tag %s does not swallow following markup when a later bare closing tag exists',
+		(close) => {
+			const doc = parseHTML(
+				'<html><body><script>var a=1;' + close + '<img src="x"/><script>var b=2;</script></body></html>'
+			);
+			expect(doc.getElementsByTagName('img').length).toBe(1);
+			expect(doc.getElementsByTagName('script').length).toBe(2);
+			expect(doc.getElementsByTagName('script')[0].textContent).toStrictEqual('var a=1;');
+		}
+	);
+
+	test('a style closed by a trailing-space end tag does not swallow following markup', () => {
+		const doc = parseHTML(
+			'<html><body><style>a{}</style ><img src="x"/><style>b{}</style></body></html>'
+		);
+		expect(doc.getElementsByTagName('img').length).toBe(1);
+		expect(doc.getElementsByTagName('style').length).toBe(2);
+		expect(doc.getElementsByTagName('style')[0].textContent).toStrictEqual('a{}');
+	});
+
+	test('a longer tag name is not a closing tag for a raw-text element', () => {
+		const doc = parseHTML('<html><body><script>var a=1;</scriptx><img src="x"/></script></body></html>');
+		expect(doc.getElementsByTagName('script')[0].textContent).toContain('</scriptx>');
+	});
+});
