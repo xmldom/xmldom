@@ -1754,6 +1754,19 @@ declare module '@xmldom/xmldom' {
 		readonly locator?: boolean;
 
 		/**
+		 * Maximum element depth, counting the root as depth 1. Must be a positive safe integer.
+		 * By default there is no limit. Exceeding the limit raises a ParseError.
+		 */
+		readonly maxElementDepth?: number;
+
+		/**
+		 * Maximum number of elements per document, including the root. Must be a positive safe integer.
+		 * By default there is no limit. Exceeding the limit raises a ParseError.
+		 * This does not limit text, attributes or other node types.
+		 */
+		readonly maxElements?: number;
+
+		/**
 		 * used to replace line endings before parsing, defaults to exported `normalizeLineEndings`,
 		 * which normalizes line endings according to <https://www.w3.org/TR/xml11/#sec-line-ends>,
 		 * including some Unicode "newline" characters.
