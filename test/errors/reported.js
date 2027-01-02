@@ -8,6 +8,8 @@ const { DOMException } = require('../../lib/errors');
  * @typedef ErrorReport
  * @property {string} source
  * The XML snippet.
+ * @property {Object} [options]
+ * Parser options needed to trigger the report.
  * @property {'error' | 'warning' | 'fatalError'} level
  * The name of the method triggered.
  * @property {function(msg:string):boolean} [match]
@@ -24,6 +26,18 @@ const { DOMException } = require('../../lib/errors');
  * to call methods on `errorHandler`.
  */
 const REPORTED = {
+	Limit_ElementDepth: {
+		source: '<doc><child/></doc>',
+		options: { maxElementDepth: 1 },
+		level: 'fatalError',
+		match: (msg) => /Maximum element depth exceeded/.test(msg),
+	},
+	Limit_ElementCount: {
+		source: '<doc><child/></doc>',
+		options: { maxElements: 1 },
+		level: 'fatalError',
+		match: (msg) => /Maximum element count exceeded/.test(msg),
+	},
 	/**
 	 * There are well-formed documents containing the unicode replacement character,
 	 * e.g. https://en.wikipedia.org/wiki/Mojibake

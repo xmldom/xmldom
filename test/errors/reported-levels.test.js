@@ -43,7 +43,7 @@ describe('reported.json', () => {
 		});
 });
 
-describe.each(Object.entries(REPORTED))('%s', (name, { source, level, match, mimeTypes, cause }) => {
+describe.each(Object.entries(REPORTED))('%s', (name, { source, level, match, mimeTypes, cause, options }) => {
 	describe.each(DEFAULT_MIME_TYPES)('with mimeType %s', (mimeType) => {
 		const expected = (mimeTypes || DEFAULT_MIME_TYPES).includes(mimeType);
 		if (!expected) {
@@ -63,7 +63,7 @@ describe.each(Object.entries(REPORTED))('%s', (name, { source, level, match, mim
 			if (level === 'fatalError') {
 				test(`should throw ParseError in errorHandler.fatalError`, () => {
 					const onError = jest.fn();
-					const parser = new DOMParser({ onError });
+					const parser = new DOMParser({ ...options, onError });
 
 					expect(() => parser.parseFromString(source, mimeType)).toThrow(ParseError);
 
